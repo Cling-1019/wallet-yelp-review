@@ -6,11 +6,16 @@ LINE = "★★☆☆☆ Carried everywhere, opened only to bleed: 2 a.m. impulse
 
 assert 1 <= len(LINE) <= 199 and "\n" not in LINE
 
-def main():
+def post_wallet_review():
+    # Two stars, and the wallet would like the record to show it tried.
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE, len(LINE))
+    review_file = "/output/entry.txt"
+    with open(review_file, "w", encoding="utf-8") as review:
+        review.write(LINE)
+    print(f"wallet review posted, {len(LINE)} characters of grievance")
+
+def main():
+    post_wallet_review()
 
 if __name__ == "__main__":
     main()
